@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.27428.2002
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DictionaryApi", "DictionaryApi\DictionaryApi.csproj", "{27EAEB40-ADB8-422F-8456-81A035670F5F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DicWeb", "DicWeb\DicWeb.csproj", "{4C793A3A-951B-42D5-9776-CADB7DEA0EAF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DicModels", "DicModels\DicModels.csproj", "{BEB5FF60-D10F-467E-A9F2-3B2CE968932B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{27EAEB40-ADB8-422F-8456-81A035670F5F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27EAEB40-ADB8-422F-8456-81A035670F5F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27EAEB40-ADB8-422F-8456-81A035670F5F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27EAEB40-ADB8-422F-8456-81A035670F5F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C793A3A-951B-42D5-9776-CADB7DEA0EAF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C793A3A-951B-42D5-9776-CADB7DEA0EAF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C793A3A-951B-42D5-9776-CADB7DEA0EAF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C793A3A-951B-42D5-9776-CADB7DEA0EAF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BEB5FF60-D10F-467E-A9F2-3B2CE968932B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BEB5FF60-D10F-467E-A9F2-3B2CE968932B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BEB5FF60-D10F-467E-A9F2-3B2CE968932B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BEB5FF60-D10F-467E-A9F2-3B2CE968932B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8CAA1631-8FF0-4FEA-BF27-FF148D91EFC1}
+	EndGlobalSection
+EndGlobal

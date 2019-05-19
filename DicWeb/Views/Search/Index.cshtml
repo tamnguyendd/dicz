@@ -1,0 +1,484 @@
+﻿@model DicModels.Models.SearchWordOnline
+
+@{
+    ViewBag.Title = DicModels.TextLabel.TimKiem;
+}
+
+<div class="row padding-top-15 padding-left-right-15">
+    <div class="col-md-5">
+        <div class="row">
+            @using (Html.BeginForm("Index", "Search", FormMethod.Post, htmlAttributes: new { role = "search" }))
+            {
+                <div class="input-group add-on">
+                    <input value="@Model.keySearch" class="form-control" placeholder="漢字、かんじ、ひらがな、かたがな。" name="keySearch" id="keySearch" type="text">
+                    <div class="input-group-btn">
+                        <button class="btn btn-warning btn-handwrite" onclick="showHandwrite(this, event);"><i class="glyphicon glyphicon-pencil"></i></button>
+                        <button class="btn btn-primary" type="submit" onclick="formSubmit(this, event);"><i class="glyphicon glyphicon-search"></i></button>
+                    </div>
+                </div>
+            }
+
+                <!--Handwrite-->
+                <div id="value"></div>
+                <div id="my-handwrite" style="display:none">
+
+                    <canvas id="canvas" name="canvas"
+                            ontouchstart="writeStart(touchSwitch, event);"
+                            onmousedown="writeStart(mouseSwitch, event);"></canvas>
+
+                    <button id="btn-clear">
+                        <!-- Google Material icons https://design.google.com/icons/ を利用（アイコンフォント）
+        htmlに右記stylesheetのlinkを付けること <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"> -->
+                        <strong>X</strong>
+                    </button>
+                    <!-- 一応付けた -->
+                    @*<img class="handwrite-powerd" src="https://developers.google.com/places/documentation/images/powered-by-google-on-white.png?hl=ja"></img>*@
+                </div>
+        </div>
+        <div class="row">
+            <span id="hiragana">@Model.hiragana</span>
+        </div>
+
+    </div>
+
+</div>
+
+<div  class="row  padding-top-15 padding-left-right-15">
+    <ul class="nav nav-tabs">
+        <li id="tab-search-result" tab-content="search-result" class="active"><a href="#">@DicModels.TextLabel.TuVung</a></li>
+        <li id="tab-draw-kanji" tab-content="draw-kanji"><a href="#">@DicModels.TextLabel.CachViet</a></li>
+        <li id="tab-search-history" tab-content="historyList"><a href="#">@DicModels.TextLabel.LichSuTimKiem</a></li>
+    </ul>
+</div>
+
+<div class="row padding-left-right-15">
+
+    <div id="search-result" class="list-group tab-content">
+        <!--search result-->
+        @if (!String.IsNullOrWhiteSpace(Model.googleMean))
+        {
+            <div class="list-group-item list-group-item-action flex-column align-items-start">
+                <div class="d-flex w-100 justify-content-between">
+                    <h4 class="mb-1">@Model.googleMean</h4>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div id="draw-kanji" class="tab-content"></div>
+
+    <div id="historyList" class="tab-content">
+        <table class="table table-responsive table-condensed table-striped">
+            <tbody id="tableHistory"></tbody>
+        </table>
+    </div>
+
+</div>
+
+@section scripts
+{
+    <script src="~/Scripts/raphael-min.js"></script>
+    <script src="~/Scripts/jquery.dmak.min.js"></script>
+    <script src="~/Scripts/dmak.min.js"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            // tab click
+            $(".nav-tabs li").click(function () {
+
+                // remove all item's class active.
+                $(".nav-tabs li").removeClass("active");
+
+                // add active class.
+                $(this).addClass("active");
+
+                // hide current tab content
+                $(".tab-content").hide();
+
+                // target content id & show
+                var tabContentId = $(this).attr("tab-content");
+                $("#" + tabContentId).show();
+
+                tabContentId = null;
+            });
+
+            $('#search-result').on('show', function () {
+                // remove all item's class active.
+                $(".nav-tabs li").removeClass("active");
+
+                // add active class.
+                $("#tab-search-result").addClass("active");
+
+                // hide current tab content
+                $(".tab-content").hide();
+            });
+
+            $("#draw-kanji").on('show', function () {
+                // remove all item's class active.
+                $(".nav-tabs li").removeClass("active");
+
+                // add active class.
+                $("#tab-draw-kanji").addClass("active");
+
+                // hide current tab content
+                $(".tab-content").hide();
+
+                $("#draw-kanji").empty();
+
+                var dmak = new Dmak($("#keySearch").val(), {
+                    'element': "draw-kanji",
+                    'uri': "../Content/kanji/",
+                    'step': 0.02,
+                    'stroke': {
+                        'order': {
+                            'visible': true
+                        },
+                        'attr': {
+                            'stroke': 'random'
+                        }
+                    }
+                });
+
+                dmak = null;
+            });
+
+            $('#historyList').on('show', function (event) {
+
+                var cookieString = decodeURI(getCookie('@DicModels.CookieName.HISTORY_SEARCH_ONLINE'));
+                if (cookieString) {
+                    var cookieHisotryList = JSON.parse(cookieString);
+
+                    if (cookieHisotryList) {
+
+                        var trHtml = "";
+                        for (var i = cookieHisotryList.length - 1; i >= 0; i--) {
+                            var keySearch = cookieHisotryList[i].keySearch;
+                            trHtml += "<tr><td><a href='/Search/Index?keySearch=" + keySearch + "'>" + keySearch + "</td></tr>"
+                        }
+                        $("#tableHistory").empty().append(trHtml);
+                    }
+
+                    cookieHisotryList = null;
+                    cookieString = null;
+                }
+            });
+
+        });
+
+        function getCookie(cname) {
+            var name = cname + "=";
+            var decodedCookie = decodeURIComponent(document.cookie);
+            var ca = decodedCookie.split(';');
+            for (var i = 0; i < ca.length; i++) {
+                var c = ca[i];
+                while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(name) == 0) {
+                    return c.substring(name.length, c.length);
+                }
+            }
+            return "";
+        }
+
+        function formSubmit(element, e) {
+            e.preventDefault();
+
+            resetHandwrite();
+
+            $('#search-result').show();
+
+            var keySearch = $("#keySearch").val().trim();
+
+            if (keySearch) {
+                $("#hiragana").empty();
+                $("#search-result").empty();
+                var googleMean = "";
+
+                $.ajax({
+                    type: "POST",
+                    //url: 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=vi&dt=t&q=%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%8c%e5%a4%a7%e5%a5%bd%e3%81%8d%e3%81%a7%e3%81%99',
+                    url: 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=vi&dt=t&q=' + keySearch,
+                    //data: $("#words-form").serialize(),
+                    dataType: "json",
+                    async: true,
+                    success: function (data) {
+                        if (data && data[0] && data[0][0] && data[0][0][0]) {
+                            googleMean = data[0][0][0];
+
+                            $("#search-result").append(getItemString(null, data[0][0][0]));
+                        }
+                    }
+                }).done(function (data) {
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("Index","Search")',
+                        data: { keySearch: keySearch, googleMean: googleMean},
+                        dataType: "json",
+                        async: true,
+                        success: function (data) {
+                            $("#hiragana").html(data.hiragana);
+
+                            if (data.dicZData && data.dicZData.length > 0) {
+                                for (var i = 0; i < data.dicZData.length; i++) {
+                                    $("#search-result").prepend(getItemString(data.dicZData[i].name, data.dicZData[i].mean));
+                                }
+                            }
+                        }
+                    });
+                });
+            }
+        }
+
+        function getItemString(name, mean) {
+            return '<div class="list-group-item list-group-item-action flex-column align-items-start">' +
+                '<div class="d-flex w-100 justify-content-between" >' +
+                (name ? '<h5 class="mb-1">■' + name + '</h5>' : '') +
+                '</div >' +
+                '<p class="mb-1">' + mean +'</p>'+
+                '</div >';
+        }
+
+        function getHistory(element, event) {
+            event.preventDefault();
+
+        }
+
+        function showHandwrite(element, event) {
+            event.preventDefault();
+
+            $("#value").html("");
+
+            var iconElement = $(element).find("i");
+
+            if (iconElement) {
+                if (iconElement.hasClass("glyphicon-pencil")) {
+                    $("#my-handwrite").show();
+                    iconElement.removeClass("glyphicon-pencil");
+                    iconElement.addClass("glyphicon-remove");
+                } else {
+                    resetHandwrite();
+                }
+
+                iconElement = null;
+            }
+        }
+
+        function resetHandwrite() {
+            $("#btn-clear").trigger("click");
+            $("#my-handwrite").hide();
+            var iconElement = $(".btn-handwrite").find("i");
+            iconElement.removeClass("glyphicon-remove");
+            iconElement.addClass("glyphicon-pencil");
+            iconElement = null;
+        }
+
+        function selectWord(element, event) {
+
+            var crSearchVal = $("#keySearch").val();
+            if (!crSearchVal)
+                crSearchVal = "";
+
+            var slWord = $(element).text();
+            if (!slWord)
+                slWord = "";
+
+            $("#keySearch").val(crSearchVal + slWord);
+
+            crSearchVal = null;
+            slWord = null;
+        }
+
+    </script>
+
+    <!--Handwrite https://embed.plnkr.co/LNgklu/-->
+    <script>
+        var self = {
+            canvas : "#canvas",
+            oninput: function (e) { },// 認識完了後、もしくはクリア後に呼ぶコールバック
+            callTimer: null, // setTimeoutキャンセル用タイマー
+            strokes: [], // タッチ開始から離すまでに書かれた曲線[{ x, y, t: 手書き開始からの経過時間 }, ...]
+            strokeStyle: "#9999FF",// 線の色は指定可能
+        };
+
+        //touch用描画イベントオンオフスイッチ
+        var touchSwitch = {
+            on: function (moveHandler, moveEndHandler) {
+                $(self.canvas)
+                    .on('touchmove', function (e) { moveHandler(e.originalEvent.touches[0]) })
+                    .on('touchend', moveEndHandler)
+            },
+            off: function () { $(self.canvas).off('touchmove').off('touchend') },
+        }
+
+        //mouse用描画イベントオンオフスイッチ
+        var mouseSwitch = {
+            on: function (moveHandler, moveEndHandler) {
+                $(self.canvas).on('mousemove', moveHandler).on('mouseup', moveEndHandler)
+            },
+            off: function () { $(self.canvas).off('mousemove').off('mouseup') },
+        }
+
+        // 手書き開始ハンドラーを戻す
+        // handlerSwitch: 描画イベントオンオフスイッチ
+        function writeStart(handlerSwitch, e) {
+            return writeAction(handlerSwitch, e);
+        }
+
+        function writeAction(handlerSwitch, e) {
+            // 過処理防止措置
+            // touchend後サーバーに手書きデータを送信するが、
+            // 500ms以内の加筆は一旦キャンセルしてまとめて送る
+            if (self.callTimer) window.clearTimeout(self.callTimer)
+            var
+                stroke = [], // タッチ開始から離すまでに書かれた曲線[{x,y,t:手書き開始からの経過時間},...]
+                context = e.target.getContext('2d'),
+                offsetX = $(e.target).offset().left,
+                offsetY = $(e.target).offset().top,
+                point = function (e) {
+                    return {
+                        x: e.pageX - offsetX,
+                        y: e.pageY - offsetY,
+                        t: (new Date).getTime() - self.startTime,
+                    }
+                },
+                // 手書き中ハンドラ（touchmove, mousemove）
+                moveHandler = function (e) {
+                    var p = point(e);
+                    stroke.push(p);
+                    context.lineTo(p.x, p.y);
+                    context.stroke();
+
+                    if (e.preventDefault) {
+                        e.preventDefault();
+                    }
+                },
+                // 手書き終わりハンドラ（touchend, mouseup）
+                moveEndHandler = function (e) {
+                    handlerSwitch.off();
+                    self.strokes.push(stroke);
+                    // 500ms後にサーバー送信
+                    self.callTimer = window.setTimeout(function () {
+                        callGoogleHandWrit(self.strokes, self.width, self.height, self.callback)
+                    }, 500);
+
+                    if (e.preventDefault) {
+                        e.preventDefault();
+                    }
+                }
+            handlerSwitch.on(moveHandler, moveEndHandler)
+            0 == self.startTime && (self.startTime = (new Date).getTime())
+            var p = point(e)
+            stroke.push(p)
+            context.lineWidth = 3
+            context.lineCap = 'round'
+            context.lineJoin = 'round'
+            context.strokeStyle = self.strokeStyle
+            context.beginPath()
+            context.moveTo(p.x, p.y)
+            context.lineTo(p.x, p.y + 1)
+            context.stroke()
+            e.preventDefault()
+        }
+
+        // 手書きデータのサーバー送信
+        // Googleのサービスを利用しているが、たまたまつかえているだけ
+        // いつAPIが変わるかもわからないし認証が必要になるかもしれないので利用注意
+        var callGoogleHandWrit = function (strokes, width, height, callback) {
+            var ink = strokes.map(function (s) {
+                var xs = [], ys = [], ts = []
+                for (var j = 0; j < s.length; j++) {
+                    xs.push(s[j].x)
+                    ys.push(s[j].y)
+                    ts.push(s[j].t)
+                }
+                return [xs, ys, ts]
+            }),
+                api_param = {
+                    api_level: '537.36',
+                    app_version: 0.4,
+                    device: window.navigator.userAgent,
+                    input_type: 0,
+                    options: 'enable_pre_space',
+                    requests: [{
+                        writing_guide: {
+                            writing_area_width: width,
+                            writing_area_height: height
+                        },
+                        pre_context: '',
+                        max_completions: 0,
+                        max_num_results: 1,
+                        ink: ink
+                    }]
+                }
+            $.ajax({
+                url: 'https://inputtools.google.com/request?itc=ja-t-i0-handwrit&app=translate',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(api_param),
+                dataType: 'json'
+            }).done(function (response) {
+
+                // サーバー送信のコールバック
+                // 認識された文字をlabelに書き、このコンポーネントchangeイベントを発行する
+                if (response[0] && 'SUCCESS' == response[0]) {
+
+                    //var realize = response[1][0][1].join(" | ");
+                    //$("#value").text(realize);
+
+                    var htmlString = [];
+                    var resultList = response[1][0][1];
+                    for (var i in resultList) {
+                        htmlString.push("<span onclick='selectWord(this, event)' class='select-writed'>" + resultList[i] + "</span>");
+                    }
+
+                    $("#value").html(htmlString.join(" | "));
+
+                    self.oninput(self);
+                } else {
+                    $("#value").text('error');
+                }
+            });
+        }
+
+        // 手書きcanvasのクリア
+        // CLEAR
+        $("#btn-clear").click(function (e) {
+            $("#value").html("");
+            var canvas = $(self.canvas)[0];
+            canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+            self.startTime = 0;
+            self.strokes = [];
+            self.value = '';
+            self.oninput(self);
+        });
+
+        // DOM構築後の処理
+        //this.on('mount', function () {
+        $("#canvas").on('mount', function () {
+            // <canvas>はstyleでの幅指定ができないためJSで幅変更する
+            var resize = function () {
+                self.width = $(self.container).width();
+                // リサイズするとcanvasの描画内容が消えるのでstateも合わせる
+                self.strokes = [];
+                self.startTime = 0;
+                self.update();
+            }
+            window.setTimeout(resize, 0);
+            var resizeTimer = null;
+            // Windowリサイズ時にもキャンバスの幅を変更する
+            $(window).on("resize", function () {
+                // 過処理防止措置
+                if (resizeTimer) clearTimeout(resizeTimer)
+                resizeTimer = setTimeout(function () {
+                    resize();
+                }, 200)
+            })
+        })
+    </script>
+}
+
+
+

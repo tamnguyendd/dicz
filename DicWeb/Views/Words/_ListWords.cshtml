@@ -1,0 +1,21 @@
+﻿@model IEnumerable<DicModels.Models.WordsModelObject>
+
+@if (Model != null && Model.Any())
+{
+    var listWords = Model;
+    <div>
+        @foreach (var item in listWords)
+        {
+            <div href="#" class="list-group-item list-group-item-action flex-column align-items-start">
+                <div class="d-flex w-100 justify-content-between">
+                    <h4 class="mb-1">
+                        ■@item.name
+                        <a href="@(Url.Action("Update", "Words", new { id = item.id}))" class="btn btn-xs btn-primary"><span class="glyphicon glyphicon-pencil"></span></a>
+                    </h4>
+                </div>
+                <p class="mb-1">@item.mean</p>
+            </div>
+        }
+    </div>
+}
+

@@ -1,0 +1,26 @@
+﻿@model DicModels.Models.WordsModel
+@{
+    ViewBag.Title = DicModels.TextLabel.ThemTuVung;
+}
+
+
+@using (Html.BeginForm("AddOrUpdate", "Words", FormMethod.Post, htmlAttributes: new { id = "words-form", @class="padding-top-15" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.id)
+    <div class="form-group">
+        @Html.LabelFor(m => m.name)
+        @Html.TextBoxFor(m => m.name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.name, "", new { @class = "help-block" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.mean)
+        @Html.TextAreaFor(m => m.mean, new { @class = "form-control", @rows = "4" })
+        @Html.ValidationMessageFor(m => m.mean, "", new { @class = "help-block" })
+    </div>
+    <button type="submit" class="btn btn-primary">@DicModels.TextLabel.Luu</button> 
+    @Html.ActionLink(DicModels.TextLabel.DanhSachTuVung, "Index")
+    <hr />
+}
+
+

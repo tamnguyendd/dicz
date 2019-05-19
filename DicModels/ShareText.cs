@@ -1,0 +1,55 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace DicModels
+{
+    public class TextLabel {
+
+        public const string TuVung = "Từ vựng";
+        public const string TuCuaToi = "Từ của tôi";
+        public const string ThemTuVung = "Thêm từ vựng";
+        public const string Sua = "Sửa";
+        public const string DanhSachTuVung = "Danh sách từ vựng";
+        public const string YNghia = "Ý nghĩa";
+        public const string VuiLongNhap = "Vui lòng nhập {0}";
+        public const string VeTrangChu = "Trang chủ";
+        public const string KhongHienChoNguoiKhac = "Không hiển thị cho người khác";
+
+        public const string TuTimKiem = "Từ tìm kiếm";
+        public const string TimKiem = "Tìm kiếm";
+        public const string CachViet = "Cách viết";
+        public const string LichSuTimKiem = "Lịch sử";
+
+        public const string Luu = "Lưu";
+        public const string Thoat = "Thoát";
+        public const string LogoCaption = "DicZ";
+        public const string SearchPlaceholder = "日本語、nihongo.";
+    }
+
+    public class ErrorMsg
+    {
+        public const string VuiLongNhap = "Vui lòng nhập {0}";
+        public const string NhapItHonKyTu = "Vui lòng nhập ít hơn {0} ký tự";
+        public const string XinLoi = "Đã xảy ra lỗi. Xin lỗi vì sự bất tiện này.";
+        public const string ERROR = "ERROR";
+    }
+
+    public class ResponseStatus
+    {
+        public const string OK = "ok";
+        public const string ERROR = "error";
+        public const string NOTFOUND = "not found";
+        public const string INVALID = "invalid";
+    }
+
+    public class SessionName
+    {
+        public const string WordsList = "WordsList";
+    }
+
+    public class CookieName{
+        public const string HISTORY_SEARCH_ONLINE = "HISTORY_SEARCH_ONLINE";
+    }
+}
