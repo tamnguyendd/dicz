@@ -1,0 +1,71 @@
+﻿@{
+    ViewBag.Title = DicModels.TextLabel.ImportQuestion;
+}
+<div class="row padding-top-15 padding-left-right-15">
+
+    <div class="col-md-5">
+
+        @using (Html.BeginForm("Index", "ImportQuestion", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <input type="file" name="file" id="fileUpload">
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="uploadFile">@DicModels.TextLabel.Luu</button>
+        }
+    </div>
+</div>
+
+@section scripts {
+
+    <script type="text/javascript">
+        $(document).ready(function(){
+
+            // excel file
+            $("#fileUpload").fileinput({
+                type: 'POST',
+                cache: false,
+                required: true,
+                allowedFileExtensions: ['xlsx'],
+                showPreview: false,
+                showRemove: true,
+                showUpload: false,
+                maxFileCount: 1,
+                maxFileSize: 4096, // 4MB
+                browseLabel: '&nbsp;@DicModels.TextLabel.ChooseFile',
+                removeLabel: '&nbsp;@DicModels.TextLabel.RemoveFile'
+            });
+
+             // upload click event.
+            $("#btnUpload").on('click', function (e) {
+                e.preventDefault();
+                showWaitingWindow();
+
+                $("#btnUpload").prop("disabled", true);
+                $('.error_screen_msg').html('');
+
+                var formData = new FormData($('form').get(0));
+
+                var file_path = $('#fileUpload').val();
+                if (file_path != '') {
+                    formData.append($('#fileUpload').attr("name"), $('#fileUpload')[0].files[0]);
+                }
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("Validate", "ORPS0900")',
+                    //data: $("#frm").serialize(),
+                    data: formData,
+                    dataType: "json",
+                    contentType: false,
+                    processData: false,
+                    success: function (data) {
+                    }
+                });
+            });
+
+        });
+    </script>
+}

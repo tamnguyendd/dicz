@@ -3,7 +3,9 @@ using DicModels.Models;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
@@ -20,6 +22,7 @@ namespace DicWeb.Controllers
         private string API_URL = WebConfigurationManager.AppSettings["webApi"];
 
         private  string apiAction = WebConfigurationManager.AppSettings["webApi"] + "/api/Words/";
+
         // GET: Words
         public async Task<ActionResult> Index()
         {

@@ -26,6 +26,12 @@ namespace DicModels
         public const string Thoat = "Thoát";
         public const string LogoCaption = "DicZ";
         public const string SearchPlaceholder = "日本語、nihongo.";
+
+        public const string ImportFile = "Import Files";
+        public const string ImportQuestion = "Import câu hỏi";
+        public const string ChooseFile = "Chọn file";
+        public const string RemoveFile = "Xóa file";
+
     }
 
     public class ErrorMsg

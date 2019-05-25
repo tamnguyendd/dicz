@@ -16,12 +16,15 @@ namespace Dictionary
             bundles.Add(new ScriptBundle("~/bundles/modernizr").Include(
                         "~/Scripts/modernizr-*"));
 
-            bundles.Add(new ScriptBundle("~/bundles/bootstrap").Include(
-                      "~/Scripts/bootstrap.js",
+            bundles.Add(new ScriptBundle("~/bundles/libjquery").Include(
+                      "~/Scripts/bootstrap.min.js",
+                      "~/Scripts/fileinput.min.js",
                       "~/Scripts/respond.js"));
 
             bundles.Add(new StyleBundle("~/Content/css").Include(
-                      "~/Content/bootstrap.css",
+                      "~/Content/bootstrap.min.css",
+                      "~/Content/bootstrap-theme.min.css",
+                      "~/Content/bootstrap-fileinput/css/fileinput.min.css",
                       "~/Content/site.css"));
         }
     }
