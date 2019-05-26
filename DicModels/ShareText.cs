@@ -32,6 +32,8 @@ namespace DicModels
         public const string ChooseFile = "Chọn file";
         public const string RemoveFile = "Xóa file";
 
+
+
     }
 
     public class ErrorMsg
@@ -40,6 +42,11 @@ namespace DicModels
         public const string NhapItHonKyTu = "Vui lòng nhập ít hơn {0} ký tự";
         public const string XinLoi = "Đã xảy ra lỗi. Xin lỗi vì sự bất tiện này.";
         public const string ERROR = "ERROR";
+
+        public const string IsNotAjaxRequest = "Định dạng nội dung yêu cầu không hợp lệ.";
+
+        public const string PleaseChooseExcelFile = "Vui lòng chọn excel file.";
+        public const string FileIsEmpty = "File được chọn không chứa dữ liệu.";
     }
 
     public class ResponseStatus

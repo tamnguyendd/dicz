@@ -19,6 +19,7 @@ namespace Dictionary
             bundles.Add(new ScriptBundle("~/bundles/libjquery").Include(
                       "~/Scripts/bootstrap.min.js",
                       "~/Scripts/fileinput.min.js",
+                      "~/Scripts/DicZ.js",
                       "~/Scripts/respond.js"));
 
             bundles.Add(new StyleBundle("~/Content/css").Include(

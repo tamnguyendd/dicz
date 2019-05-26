@@ -1,7 +1,7 @@
 ﻿@{
     ViewBag.Title = DicModels.TextLabel.ImportQuestion;
 }
-<div class="row padding-top-15 padding-left-right-15">
+<div class="row padding-top-15">
 
     <div class="col-md-5">
 
@@ -10,10 +10,10 @@
             @Html.AntiForgeryToken()
 
             <div class="form-group">
-                <input type="file" name="file" id="fileUpload">
+                <input type="file" name="fileUpload" id="fileUpload">
             </div>
 
-            <button type="submit" class="btn btn-primary" id="uploadFile">@DicModels.TextLabel.Luu</button>
+            <button type="submit" class="btn btn-primary" id="btnUpload"><span class="glyphicon glyphicon-upload"></span> @DicModels.TextLabel.Luu</button>
         }
     </div>
 </div>
@@ -41,7 +41,7 @@
              // upload click event.
             $("#btnUpload").on('click', function (e) {
                 e.preventDefault();
-                showWaitingWindow();
+                showWaiting();
 
                 $("#btnUpload").prop("disabled", true);
                 $('.error_screen_msg').html('');
@@ -53,17 +53,14 @@
                     formData.append($('#fileUpload').attr("name"), $('#fileUpload')[0].files[0]);
                 }
 
-                $.ajax({
-                    type: "POST",
-                    url: '@Url.Action("Validate", "ORPS0900")',
-                    //data: $("#frm").serialize(),
-                    data: formData,
-                    dataType: "json",
-                    contentType: false,
-                    processData: false,
-                    success: function (data) {
-                    }
-                });
+                // upload file by ajax
+                var url = "@Url.Action("UploadFile")";
+                sendAjaxRequest("POST", url, formData)
+                    .success(function (data) {
+                        console.log(data);
+                        $("#btnUpload").prop("disabled", false);
+                        hideWaiting();
+                    });
             });
 
         });

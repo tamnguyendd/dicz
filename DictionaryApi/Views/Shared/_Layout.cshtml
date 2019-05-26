@@ -37,9 +37,16 @@
     <div class="container-fluid body-content">
         @RenderBody()
         @*<hr />
-            <footer>
-                <p>&copy; @DateTime.Now.Year - DicZ</p>
-            </footer>*@
+        <footer>
+            <p>&copy; @DateTime.Now.Year - DicZ</p>
+        </footer>*@
+
+        <div id="divWaiting">
+            <p class="loading">
+                <i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+            </p>
+        </div>
+
     </div>
 
     @Scripts.Render("~/bundles/jquery")

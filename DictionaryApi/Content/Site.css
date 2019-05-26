@@ -52,3 +52,17 @@ select.input-validation-error {
 .padding-top-15 {
     padding-top: 15px;
 }
+
+/*Loading*/
+#divWaiting {
+    position: fixed;
+    left: 42%;
+    z-index: 1000;
+    opacity: .8;
+    filter: alpha(opacity=70);
+    display: none
+}
+.loading {
+    color: black;
+    font-size: larger;
+}

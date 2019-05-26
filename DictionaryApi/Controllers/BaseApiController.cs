@@ -12,6 +12,5 @@ namespace Dictionary.Controllers
     {
         protected log4net.ILog _log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         protected string errorMessage;
-
     }
 }
