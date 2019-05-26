@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DicModels.Models.ImportFile
+namespace DicModels.Models
 {
     [DelimitedRecord("\t")]
     [IgnoreEmptyLines()]

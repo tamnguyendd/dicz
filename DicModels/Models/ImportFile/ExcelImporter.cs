@@ -21,13 +21,15 @@ namespace DicModels.Models.ImportFile
         {
             this.filePath = _filePath;
             this.fileName = _fileName;
+
+            this.ReadFile();
         }
 
         /// <summary>
         /// Read file
         /// </summary>
         /// <returns></returns>
-        protected void ReadFile()
+        private void ReadFile()
         {
             string functionName = this.GetType().Name + "." + MethodBase.GetCurrentMethod().Name;
 
@@ -48,6 +50,15 @@ namespace DicModels.Models.ImportFile
             {
                 _log.Error(functionName + "\n" + ex.Message);
             }
+        }
+
+        /// <summary>
+        /// Get excel file data( was cast to object model).
+        /// </summary>
+        /// <returns></returns>
+        public List<T> GetExcelModelList()
+        {
+            return excelModelList;
         }
     }
 }

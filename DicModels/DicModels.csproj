@@ -39,6 +39,7 @@
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -47,10 +48,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Models\FileDirectory.cs" />
+    <Compile Include="CommonValues.cs" />
+    <Compile Include="FileCommon.cs" />
+    <Compile Include="FileDirectory.cs" />
     <Compile Include="Models\ImportFile\EmptyStringConverter.cs" />
     <Compile Include="Models\ImportFile\ExcelImporter.cs" />
-    <Compile Include="Models\ImportFile\ImportQuestionModel.cs" />
+    <Compile Include="Models\ImportQuestionModelView.cs" />
+    <Compile Include="Models\ImportQuestionModel.cs" />
     <Compile Include="Models\SearchWordOnline.cs" />
     <Compile Include="ShareText.cs" />
     <Compile Include="Models\ResponseMsg.cs" />

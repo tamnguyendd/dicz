@@ -4,22 +4,22 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="DicZModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" Alias="Self" Namespace="DicZModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012">
         <EntityType Name="Words">
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="name" Type="nvarchar" MaxLength="3500" Nullable="false" />
-          <Property Name="hiragana" Type="nvarchar" MaxLength="3500" />
-          <Property Name="romaji" Type="nvarchar" MaxLength="3500" />
+          <Property Name="id" Nullable="false" StoreGeneratedPattern="Identity" Type="int" />
+          <Property Name="name" Nullable="false" MaxLength="3500" Type="nvarchar" />
+          <Property Name="hiragana" MaxLength="3500" Type="nvarchar" />
+          <Property Name="romaji" MaxLength="3500" Type="nvarchar" />
           <Property Name="isConvertTo" Type="bit" />
-          <Property Name="mean" Type="nvarchar" MaxLength="3500" Nullable="false" />
-          <Property Name="isPrivate" Type="bit" Nullable="false" />
-          <Property Name="userId" Type="int" Nullable="false" />
-          <Property Name="insertDate" Type="datetime" Nullable="false" />
+          <Property Name="mean" Nullable="false" MaxLength="3500" Type="nvarchar" />
+          <Property Name="isPrivate" Nullable="false" Type="bit" />
+          <Property Name="userId" Nullable="false" Type="int" />
+          <Property Name="insertDate" Nullable="false" Type="datetime" />
           <Property Name="updateDate" Type="datetime" />
-          <Property Name="delFlg" Type="bit" Nullable="false" />
+          <Property Name="delFlg" Nullable="false" Type="bit" />
         </EntityType>
         <EntityContainer Name="DicZModelStoreContainer">
           <EntitySet Name="Words" EntityType="Self.Words" Schema="dbo" store:Type="Tables" />

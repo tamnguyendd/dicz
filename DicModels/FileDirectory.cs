@@ -4,8 +4,9 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 
-namespace DicModels.Models
+namespace DicModels
 {
     public class FileDirectory
     {
@@ -36,5 +37,29 @@ namespace DicModels.Models
             File.Delete(Path.Combine(sourceDirName, fileName));
         }
 
+    }
+
+    /// <summary>
+    /// Server Patch directory
+    /// </summary>
+    public class PathDirectory
+    {
+        /// <summary>Root app file folder</summary>
+        private const string rootDirectory = @"~/App_Files";
+
+        /// <summary>Temp import</summary>
+        public const string TEMP_IMPORT = rootDirectory + @"/TempImport/";
+        /// <summary>Temp export</summary>
+        public const string TEMP_EXPORT = rootDirectory + @"/TempExport/";
+
+        /// <summary>Import folder</summary>
+        public const string IMPORT = rootDirectory + @"/Import/";
+        /// <summary>Export folder</summary>
+        public const string EXPORT = rootDirectory + @"/Export/";
+
+        public static string GetServerPath(string folder)
+        {
+            return HttpContext.Current.Server.MapPath(folder);
+        }
     }
 }

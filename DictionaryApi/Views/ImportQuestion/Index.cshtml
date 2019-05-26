@@ -4,7 +4,7 @@
 <div class="row padding-top-15">
 
     <div class="col-md-5">
-
+    <div class="label-danger" id="message"></div>
         @using (Html.BeginForm("Index", "ImportQuestion", FormMethod.Post))
         {
             @Html.AntiForgeryToken()
@@ -41,6 +41,9 @@
              // upload click event.
             $("#btnUpload").on('click', function (e) {
                 e.preventDefault();
+
+                $("#message").text("");
+
                 showWaiting();
 
                 $("#btnUpload").prop("disabled", true);
@@ -57,6 +60,16 @@
                 var url = "@Url.Action("UploadFile")";
                 sendAjaxRequest("POST", url, formData)
                     .success(function (data) {
+                        if (data.message) {
+                            $("#message").text(data.message);
+                        }
+
+                        // upload success.
+                        if (data.code == @DicModels.Models.JsonReturnCode.Success) {
+                            //clear file.
+                            $('#fileUpload').fileinput('reset');
+                        }
+
                         console.log(data);
                         $("#btnUpload").prop("disabled", false);
                         hideWaiting();

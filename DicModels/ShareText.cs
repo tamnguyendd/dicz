@@ -5,7 +5,8 @@ using System.Web;
 
 namespace DicModels
 {
-    public class TextLabel {
+    public class TextLabel
+    {
 
         public const string TuVung = "Từ vựng";
         public const string TuCuaToi = "Từ của tôi";
@@ -32,7 +33,20 @@ namespace DicModels
         public const string ChooseFile = "Chọn file";
         public const string RemoveFile = "Xóa file";
 
-
+        # region import question column name.
+        public const string Row = "dòng";
+        public const string level = "level";
+        public const string chapter = "chapter";
+        public const string part = "part";
+        public const string part_description = "part_description";
+        public const string question = "question";
+        public const string question_description = "question_description";
+        public const string option_A = "option_A";
+        public const string option_B = "option_B";
+        public const string option_C = "option_C";
+        public const string option_D = "option_D";
+        public const string answer = "answer";
+        #endregion
 
     }
 
