@@ -6,7 +6,7 @@
 
     var parts = Model.GroupBy(x => new { x.part, x.part_desc });
 
-    <h4>@titleHeader</h4>
+    <h4>@Html.ActionLink(DicModels.TextLabel.TuVung, "Chapter")> @DicModels.TextLabel.Chapter @Model.First().chapter</h4>
     <ul class="list-group">
 
         @foreach (var p in parts)
