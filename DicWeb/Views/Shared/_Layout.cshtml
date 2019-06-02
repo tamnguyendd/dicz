@@ -10,7 +10,7 @@
 </head>
 <body>
     <div class="navbar navbar-inverse navbar-fixed-top">
-        <div class="container">
+        <div class="">
             <div class="navbar-header">
                 <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
                     <span class="icon-bar"></span>
@@ -22,13 +22,20 @@
             <div class="navbar-collapse collapse">
                 <ul class="nav navbar-nav">
                     <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">@DicModels.TextLabel.QuestionTestList <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li>@Html.ActionLink(DicModels.TextLabel.TuVung, "Index", "Question")</li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">@DicModels.TextLabel.TuCuaToi <span class="caret"></span></a>
                         <ul class="dropdown-menu">
                             <li>@Html.ActionLink(DicModels.TextLabel.DanhSachTuVung, "Index", "Words")</li>
                             <li>@Html.ActionLink(DicModels.TextLabel.ThemTuVung, "Add", "Words")</li>
                             @*<li><a href="#">Something else here</a></li>
-                            <li role="separator" class="divider"></li>
-                            <li><a href="#">Separated link</a></li>*@
+                <li role="separator" class="divider"></li>
+                <li><a href="#">Separated link</a></li>*@
                         </ul>
                     </li>
                 </ul>
@@ -38,11 +45,12 @@
     <div class="container-fluid body-content">
         @RenderBody()
         @*<hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - DicZ</p>
-        </footer>*@
+            <footer>
+                <p>&copy; @DateTime.Now.Year - DicZ</p>
+            </footer>*@
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@8"></script>
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/libjquery")
     @RenderSection("scripts", required: false)

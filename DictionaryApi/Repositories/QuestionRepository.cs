@@ -1,5 +1,7 @@
 ﻿using DicModels.Models;
 using DicModels.Models.ImportFile;
+using DicModels.Models.Quesion;
+using Dictionary.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -91,6 +93,34 @@ namespace Dictionary.Repositories
         {
 
             return "";
+        }
+
+        /// <summary>
+        /// get list questions
+        /// </summary>
+        /// <returns></returns>
+        public List<QuestionViewModel> Get(QuestionModel model)
+        {
+            using (var ctx = new DicZEntities())
+            {
+                return ctx.questions
+                    .Where(q => q.N_level == model.level && q.chapter == model.chapter)
+                    .Select(q => new QuestionViewModel()
+                    {
+                        id = q.id,
+                        N_level = q.N_level,
+                        chapter = q.chapter,
+                        part = q.part,
+                        part_desc = q.part_desc,
+                        question = q.question,
+                        question_desc = q.question_desc,
+                        option_A = q.option_A,
+                        option_B = q.option_B,
+                        option_C = q.option_C,
+                        option_D = q.option_D,
+                        answer = q.answer
+                    }).ToList();
+            }
         }
     }
 }

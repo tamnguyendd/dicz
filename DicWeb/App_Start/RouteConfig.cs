@@ -15,7 +15,7 @@ namespace DicWeb
             routes.MapRoute(
                 name: "Default",
                 url: "{controller}/{action}/{id}",
-                defaults: new { controller = "Search", action = "Index", id = UrlParameter.Optional }
+                defaults: new { controller = "Question", action = "Chapter", id = UrlParameter.Optional }
             );
 
         }

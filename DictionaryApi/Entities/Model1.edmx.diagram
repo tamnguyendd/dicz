@@ -5,6 +5,7 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="c4f9c3e27d814f1eb6cd438bcd51bcc2" Name="Diagram1">
+        <EntityTypeShape EntityType="DicZModel.questions" Width="1.5" PointX="0.75" PointY="0.75" />
       </Diagram>
       <Diagram DiagramId="425d4495da764261b26c1f8a7a66c6a6" Name="Diagram2" >
         <EntityTypeShape EntityType="DicZModel.Words" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />

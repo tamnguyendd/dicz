@@ -1,0 +1,61 @@
+﻿@model IEnumerable<DicModels.Models.Quesion.QuestionViewModel>
+@if (Model != null && Model.Any())
+{
+    var titleHeader = String.Format("{0}>{1} {2}", DicModels.TextLabel.TuVung, DicModels.TextLabel.Chapter, Model.First().chapter);
+    ViewBag.Title = String.Format("{0}-{1}", titleHeader, DicModels.TextLabel.QuestionTestList);
+
+    var parts = Model.GroupBy(x => new { x.part, x.part_desc });
+
+    <h4>@titleHeader</h4>
+    <ul class="list-group">
+
+        @foreach (var p in parts)
+        {
+            <li class="list-group-item active">Part @p.Key.part: @p.Key.part_desc</li>
+
+            foreach (var item in p.AsEnumerable())
+            {
+                <li class="list-group-item">
+                    <div><strong>@item.question: @item.question_desc</strong></div>
+
+                    <div class="option-answer"><input type="radio" name="@item.part-@item.question" value="@("A" == item.answer ? item.answer : "")" /> A: @item.option_A</div>
+                    <div class="option-answer"><input type="radio" name="@item.part-@item.question" value="@("B" == item.answer ? item.answer : "")"/> B: @item.option_B</div>
+                    <div class="option-answer"><input type="radio" name="@item.part-@item.question" value="@("C" == item.answer ? item.answer : "")"/> C: @item.option_C</div>
+                    <div class="option-answer"><input type="radio" name="@item.part-@item.question" value="@("D" == item.answer ? item.answer : "")"/> D: @item.option_D</div>
+                </li>
+            }
+        }
+        <li class="text-center"><span id="btnSubmit" class="btn btn-primary">@DicModels.TextLabel.SendResult</span></li>
+    </ul>
+}
+
+@section scripts
+{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#btnSubmit").click(function () {
+
+                // reset div option
+                $(".option-answer").removeClass("bg-success").removeClass("bg-danger");
+
+                var totalQuestion = @(Model != null ? Model.Count() : 0);
+                var correctAnswer = 0;
+
+                $("input[type='radio']:checked").each(function () {
+
+                    if ($(this).is(':checked')) {
+
+                        if ($(this).val()) { // correct
+                            $(this).closest("div").addClass("bg-success");
+                            correctAnswer++;
+                        } else {// wrong
+                            $(this).closest("div").addClass("bg-danger");
+                        }
+                    }
+                });
+
+                Swal.fire('Correct: ' + correctAnswer + "/" + totalQuestion);
+            });
+        });
+    </script>
+}

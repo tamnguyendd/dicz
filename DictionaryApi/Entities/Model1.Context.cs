@@ -26,5 +26,6 @@ namespace Dictionary.Entities
         }
     
         public virtual DbSet<Words> Words { get; set; }
+        public virtual DbSet<questions> questions { get; set; }
     }
 }

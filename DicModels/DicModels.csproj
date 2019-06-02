@@ -55,6 +55,9 @@
     <Compile Include="Models\ImportFile\ExcelImporter.cs" />
     <Compile Include="Models\ImportQuestionModelView.cs" />
     <Compile Include="Models\ImportQuestionModel.cs" />
+    <Compile Include="Models\Quesion\ChapterViewModel.cs" />
+    <Compile Include="Models\Quesion\QuestionModel.cs" />
+    <Compile Include="Models\Quesion\QuestionViewModel.cs" />
     <Compile Include="Models\SearchWordOnline.cs" />
     <Compile Include="ShareText.cs" />
     <Compile Include="Models\ResponseMsg.cs" />

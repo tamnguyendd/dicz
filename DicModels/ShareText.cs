@@ -23,10 +23,14 @@ namespace DicModels
         public const string CachViet = "Cách viết";
         public const string LichSuTimKiem = "Lịch sử";
 
+        public const string SendResult = "Nộp bài";
         public const string Luu = "Lưu";
         public const string Thoat = "Thoát";
         public const string LogoCaption = "DicZ";
         public const string SearchPlaceholder = "日本語、nihongo.";
+
+        public const string QuestionTestList = "Luyện tập";
+        public const string Chapter = "Chương";
 
         public const string ImportFile = "Import Files";
         public const string ImportQuestion = "Import câu hỏi";

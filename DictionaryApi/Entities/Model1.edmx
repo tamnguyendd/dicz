@@ -4,24 +4,42 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" Alias="Self" Namespace="DicZModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012">
+    <Schema Namespace="DicZModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="questions">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="N_level" Type="int" Nullable="false" />
+          <Property Name="chapter" Type="int" Nullable="false" />
+          <Property Name="part" Type="int" Nullable="false" />
+          <Property Name="part_desc" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="question" Type="int" Nullable="false" />
+          <Property Name="question_desc" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="option_A" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="option_B" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="option_C" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="option_D" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="answer" Type="nvarchar" MaxLength="1" Nullable="false" />
+        </EntityType>
         <EntityType Name="Words">
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Nullable="false" StoreGeneratedPattern="Identity" Type="int" />
-          <Property Name="name" Nullable="false" MaxLength="3500" Type="nvarchar" />
-          <Property Name="hiragana" MaxLength="3500" Type="nvarchar" />
-          <Property Name="romaji" MaxLength="3500" Type="nvarchar" />
-          <Property Name="isConvertTo" Type="bit" />
-          <Property Name="mean" Nullable="false" MaxLength="3500" Type="nvarchar" />
-          <Property Name="isPrivate" Nullable="false" Type="bit" />
-          <Property Name="userId" Nullable="false" Type="int" />
-          <Property Name="insertDate" Nullable="false" Type="datetime" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="3500" Nullable="false" />
+          <Property Name="hiragana" Type="nvarchar" MaxLength="3500" />
+          <Property Name="romaji" Type="nvarchar" MaxLength="3500" />
+          <Property Name="mean" Type="nvarchar" MaxLength="3500" Nullable="false" />
+          <Property Name="isPrivate" Type="bit" Nullable="false" />
+          <Property Name="userId" Type="int" Nullable="false" />
+          <Property Name="insertDate" Type="datetime" Nullable="false" />
           <Property Name="updateDate" Type="datetime" />
-          <Property Name="delFlg" Nullable="false" Type="bit" />
+          <Property Name="delFlg" Type="bit" Nullable="false" />
+          <Property Name="isConvertTo" Type="bit" />
         </EntityType>
         <EntityContainer Name="DicZModelStoreContainer">
+          <EntitySet Name="questions" EntityType="Self.questions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Words" EntityType="Self.Words" Schema="dbo" store:Type="Tables" />
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -46,7 +64,25 @@
         </EntityType>
         <EntityContainer Name="DicZEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Words" EntityType="Self.Words" />
+          <EntitySet Name="questions" EntityType="DicZModel.questions" />
         </EntityContainer>
+        <EntityType Name="questions">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="N_level" Type="Int32" Nullable="false" />
+          <Property Name="chapter" Type="Int32" Nullable="false" />
+          <Property Name="part" Type="Int32" Nullable="false" />
+          <Property Name="part_desc" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="question" Type="Int32" Nullable="false" />
+          <Property Name="question_desc" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="option_A" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="option_B" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="option_C" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="option_D" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="answer" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -67,6 +103,24 @@
                 <ScalarProperty Name="insertDate" ColumnName="insertDate" />
                 <ScalarProperty Name="updateDate" ColumnName="updateDate" />
                 <ScalarProperty Name="delFlg" ColumnName="delFlg" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="questions">
+            <EntityTypeMapping TypeName="DicZModel.questions">
+              <MappingFragment StoreEntitySet="questions">
+                <ScalarProperty Name="answer" ColumnName="answer" />
+                <ScalarProperty Name="option_D" ColumnName="option_D" />
+                <ScalarProperty Name="option_C" ColumnName="option_C" />
+                <ScalarProperty Name="option_B" ColumnName="option_B" />
+                <ScalarProperty Name="option_A" ColumnName="option_A" />
+                <ScalarProperty Name="question_desc" ColumnName="question_desc" />
+                <ScalarProperty Name="question" ColumnName="question" />
+                <ScalarProperty Name="part_desc" ColumnName="part_desc" />
+                <ScalarProperty Name="part" ColumnName="part" />
+                <ScalarProperty Name="chapter" ColumnName="chapter" />
+                <ScalarProperty Name="N_level" ColumnName="N_level" />
+                <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
